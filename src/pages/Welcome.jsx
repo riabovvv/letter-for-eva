@@ -24,7 +24,7 @@ export default function Welcome() {
   if (location.state?.open)
     return (
       <Sheet>
-        <h1>Дорогая Ева!</h1>
+        <h1>Любимая Ева!</h1>
         {paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
