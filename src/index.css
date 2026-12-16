@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --wine: #852e42;
+  --ink: #594338;
+  --paper: #fbf5e9;
+  --line: #dccbb6;
+  --script: "Marck Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  font: 500 20px/1.45 var(--serif);
+  color: var(--ink);
+  background: #f6efe3 url("/images/grain.png");
+}
+a, button, input { touch-action: manipulation; }
+button, label { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.site { width: min(94%, 840px); margin: auto; min-height: 100svh; display: flex; flex-direction: column; }
+.mast, footer { display: flex; align-items: center; padding: 8px 0; color: var(--wine); }
+.mast { justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); }
+.mast a, .back, .place a { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; }
+.mast a { font-size: clamp(16px, 3vw, 19px); }
+.mast .brand, footer { font: clamp(22px, 4vw, 29px) var(--script); }
+.brand svg { width: 18px; }
+footer { justify-content: center; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+main { flex: 1; display: grid; align-content: center; padding-block: clamp(14px, 3vw, 36px); }
+.sheet, dialog {
+  background: var(--paper) url("/images/grain.png");
+  border: 1px solid var(--line);
+  padding: clamp(20px, 5vw, 56px);
+  box-shadow: 0 6px 24px #63483f12;
+}
+.sheet { min-width: 0; animation: arrive .35s ease both; }
+h1, .signature { color: var(--wine); font-family: var(--script); }
+h1 { font-size: clamp(42px, 8vw, 70px); line-height: 1.08; margin: 12px 0; }
+h2, strong { font: 600 clamp(21px, 4vw, 28px)/1.2 var(--serif); color: var(--wine); }
+p { margin: 12px 0; }
+.signature { font-size: 30px; }
+.eyebrow { color: var(--wine); font-size: 14px; letter-spacing: .13em; text-transform: uppercase; }
+.center, .cover, dialog { text-align: center; }
+.cover .envelope { max-width: 420px; margin: 16px auto; }
+.cover .signature { margin-bottom: 0; }
+.primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 20px; border-radius: 6px;
+  background: var(--wine); color: var(--paper); font-weight: 600;
+}
+.primary svg { width: 18px; flex-shrink: 0; }
+.primary:disabled { opacity: .55; cursor: default; }
+.back, .place a { color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+.cards { display: grid; gap: 10px; margin: 20px 0; min-width: 0; }
+.activity { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.activity, .place {
+  border: 1px solid var(--line); border-radius: 5px;
+}
+.activity:hover, .activity.selected, .place:has(:checked) { border-color: var(--wine); background-color: #f6e9df; }
+.activity img { width: clamp(52px, 10vw, 80px); aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+.activity div { flex: 1; }
+.activity p, .place small { font-size: 17px; line-height: 1.2; margin: 3px 0; }
+.activity svg, .place input { flex-shrink: 0; }
+.place { padding: 6px 14px; }
+.place label { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.place input { width: 19px; height: 19px; accent-color: var(--wine); }
+.place small { display: block; }
+.place a { font-size: 17px; }
+.choice { margin-left: auto; color: var(--wine); white-space: nowrap; }
+.submit-area { margin: 18px 0 4px; }
+.submit-area [role="alert"] { color: var(--wine); }
+dialog { width: min(90vw, 420px); margin: auto; }
+dialog .primary { margin-top: 20px; }
+dialog::backdrop { background: #48312870; }
+.vignette, .success-art { max-width: 210px; margin: 12px auto; mix-blend-mode: multiply; }
+.vignette { height: 150px; }
+.success-art { position: relative; }
+.success-art > span { position: absolute; left: 32%; top: 0; color: var(--wine); }
+.success-art > span, .flying { animation: float 1.5s ease-in-out infinite; }
+
+@media (max-width: 550px) {
+  .primary { width: 100%; }
+  .choice { font-size: 16px; }
+  .place label { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
+  .place label > span:first-of-type { flex: 1; min-width: 125px; }
+  .cover .envelope { max-width: 330px; }
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+  aspect-ratio: 1.5;
+  transition: transform 0.35s;
+}
+.envelope:hover:enabled {
+  transform: translateY(-4px) rotate(-1deg);
+}
+.envelope-img,
+.seal-lift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.slip {
+  position: absolute;
+  z-index: -1;
+  top: 19%;
+  left: 14%;
+  width: 70%;
+  color: var(--wine);
+  background: #fffaf0;
+  border: 1px solid #c9b297;
+  padding: 18px;
+  font: 32px var(--script);
+  opacity: 0;
+  animation: slip 0.78s forwards;
+}
+.opening .envelope-img {
+  animation: unfold 0.78s forwards;
+}
+.seal-lift {
+  position: absolute;
+  inset: 0;
+  background: url("/images/envelope.jpg") center/contain no-repeat;
+  clip-path: ellipse(7% 10% at 49% 55%);
+  animation: lift 0.6s forwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slip {
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-85%) rotate(-4deg);
+  }
+}
+@keyframes unfold {
+  to {
+    transform: perspective(600px) rotateX(18deg) translateY(9%);
+    opacity: 0.5;
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-15%) rotate(9deg);
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}
+.lifting-flap {
+  position: absolute;
+  inset: 0;
+  background: url("/images/envelope.jpg") center/contain no-repeat;
+  clip-path: polygon(7% 20%, 87% 9%, 89% 19%, 50% 58%);
+  transform-origin: 50% 16%;
+  animation: lift-flap 0.72s ease-in-out forwards;
+}
+@keyframes lift-flap {
+  to {
+    transform: perspective(620px) rotateZ(-3deg) rotateX(115deg);
+    opacity: 0.16;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
